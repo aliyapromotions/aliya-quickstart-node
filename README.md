@@ -120,9 +120,11 @@ To hear about confirmed orders, returns and points as they happen: in the admin,
 
 ## With a coding agent
 
-`AGENTS.md` tells a coding agent how this integration is built and what not to change. `mcp.example.json` connects an
-agent to Aliya's MCP server, so it can read your application's campaigns and simulate carts while it works (you sign in
-and choose what it may do). A prompt to start with:
+`AGENTS.md` tells a coding agent how this integration is built and what not to change. Aliya's MCP server lets the
+agent read your application's campaigns and simulate carts while it works (you sign in and choose what it may do):
+in VS Code and Codespaces it is set up already (`.vscode/mcp.json`: trust the folder, click **Start** above `aliya`,
+sign in, then use Copilot in agent mode); for another agent, copy `mcp.example.json` into its MCP settings.
+A prompt to start with:
 
 > Integrate Aliya Promotions into my checkout. Use the Node quickstart's `integration/aliya.ts` as the reference: map
 > my cart to `CheckoutCart`, price on the server with `quote`, place orders with `placeOrder` after my payment

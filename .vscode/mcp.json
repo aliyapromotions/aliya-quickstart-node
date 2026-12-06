@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "aliya": {
+      "type": "http",
+      "url": "https://manage.aliyapromotions.com/mcp"
+    }
+  }
+}

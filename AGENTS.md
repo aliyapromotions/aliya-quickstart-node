@@ -28,7 +28,7 @@ loyalty) into a Node.js web shop in TypeScript. Use it to build or check an inte
 - `npm run typecheck` and `npm test`.
 - With `ALIYA_API_KEY` set to a sandbox made with the retail sample, the sandbox cases price every case through the
   mapping (dry runs, nothing spent).
-- With Aliya's MCP server connected (`mcp.example.json`), the `simulate` tool prices a cart and explains why each
+- With Aliya's MCP server connected (`.vscode/mcp.json` in VS Code, `mcp.example.json` for other agents), the `simulate` tool prices a cart and explains why each
   campaign did or did not apply; `get_application_setup` lists the attributes.
 
 ## Documentation
