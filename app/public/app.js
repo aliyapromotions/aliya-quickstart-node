@@ -101,6 +101,7 @@ async function refreshCalls() {
   if ($('calls-panel').hidden) return;
   const calls = await call('GET', `/api/calls?after=${lastCallId}`);
   for (const c of calls) {
+    if (c.id <= lastCallId) continue; // two refreshes at once ask for the same calls
     lastCallId = c.id;
     const item = document.createElement('li');
     item.innerHTML = `
