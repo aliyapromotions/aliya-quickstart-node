@@ -1,0 +1,19 @@
+{
+  "name": "Aliya Node quickstart",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
+  },
+  "secrets": {
+    "ALIYA_API_KEY": {
+      "description": "Your sandbox application's API key (isp_test_...). Sign up free and pick the Retail & e-commerce sample to get one.",
+      "documentationUrl": "https://manage.aliyapromotions.com/sign-up?plan=sandbox&src=quickstart-node&scenario=retail"
+    }
+  },
+  "forwardPorts": [5200],
+  "portsAttributes": {
+    "5200": { "label": "Shop", "onAutoForward": "openPreview" }
+  },
+  "postCreateCommand": "npm ci",
+  "postAttachCommand": "npm start"
+}

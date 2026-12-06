@@ -1,0 +1,14 @@
+# The shop alone, against Aliya's hosted sandbox: no local promotions engine is needed.
+#   cp .env.example .env   (fill in ALIYA_API_KEY)
+#   docker compose up --build
+# Then open http://localhost:5200.
+services:
+  shop:
+    build: .
+    ports:
+      - "5200:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8080"

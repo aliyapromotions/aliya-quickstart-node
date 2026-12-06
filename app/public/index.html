@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node quickstart – Aliya Promotions &amp; Loyalty</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Node quickstart</strong>
+      <span id="application" class="muted"></span>
+    </div>
+    <label>Shopping as
+      <select id="customer"></select>
+    </label>
+  </header>
+  <div id="problem" class="banner" hidden></div>
+
+  <main>
+    <section>
+      <h2>Products</h2>
+      <div id="products" class="products"></div>
+      <h2>Your orders</h2>
+      <div id="orders"><p class="muted">No orders yet.</p></div>
+    </section>
+
+    <aside>
+      <h2>Cart</h2>
+      <div id="cart"></div>
+      <form id="code-form">
+        <input id="code" placeholder="Discount code" autocomplete="off" aria-label="Discount code">
+        <button type="submit">Apply</button>
+      </form>
+      <p class="muted small">Try WELCOME10 as a new customer, or NEWS5 with 40.00 or more in products.</p>
+      <label class="small"><input type="checkbox" id="fail-payment"> Make the payment fail</label>
+      <button id="checkout" class="primary">Place order</button>
+      <div id="checkout-result" role="status"></div>
+    </aside>
+  </main>
+
+  <section id="calls-panel" hidden>
+    <div class="calls-head">
+      <h2>Calls to Aliya</h2>
+      <span class="muted small">What this shop's server sent and got back. The API key is never shown.</span>
+      <button id="clear-calls" type="button">Clear</button>
+    </div>
+    <ol id="calls"></ol>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

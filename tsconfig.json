@@ -1,0 +1,19 @@
+{
+  // Node.js runs the .ts files as they are (type stripping, Node 22.18 and later): no build step.
+  // tsc only checks the types (npm run typecheck).
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["integration", "app", "tests"]
+}

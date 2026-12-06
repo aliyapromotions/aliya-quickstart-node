@@ -1,0 +1,399 @@
+{
+  "description": "Innovate Software Demo Shop test cases. All campaigns in campaigns/ are published. Amounts in euro cents (12000 = EUR 120.00). 'now' is Friday 20 Nov 2026, 10:00 Amsterdam time; no campaign depends on the date, and the codes are valid until the end of 2027.",
+  "now": "2026-11-20T10:00:00+01:00",
+  "seed": {
+    "description": "Before the cases run on the sandbox: confirmed orders that give these customers their order counts. The engine test sets the stats directly.",
+    "session": {
+      "currency": "EUR",
+      "attributes": { "channel": "store" },
+      "items": [{ "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 3000, "attributes": { "category": "clothing" } }]
+    },
+    "profiles": [
+      { "profileId": "demo-cust-2002", "confirmedSessions": 2 },
+      { "profileId": "demo-cust-1005", "confirmedSessions": 1, "couponCodes": ["COMEBACK-SEED05"] }
+    ]
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "title": "Guest web order under EUR 50: nothing, shipping is paid",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing", "brand": "Harbour" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [] }
+    },
+    {
+      "id": "D02",
+      "title": "Web order over EUR 50: free shipping",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing", "brand": "Harbour" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 495, "items": { "jacket": 0, "shipping": 495 }, "applied": ["02-free-shipping"] }
+    },
+    {
+      "id": "D03",
+      "title": "App order, two T-shirts make EUR 50 (quantity counts): free shipping",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "app" },
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 2, "unitPrice": 2500, "attributes": { "category": "clothing" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 495, "items": { "shipping": 495 }, "applied": ["02-free-shipping"] }
+    },
+    {
+      "id": "D04",
+      "title": "Gift card and a T-shirt: gift cards don't count towards free shipping",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "giftcard", "sku": "GIFTCARD-50", "quantity": 1, "unitPrice": 5000, "attributes": { "category": "giftCard" } },
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [] }
+    },
+    {
+      "id": "D05",
+      "title": "Gold member, web: 10% member price and free shipping",
+      "session": {
+        "profileId": "demo-gold-01",
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing", "brand": "Harbour" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "profile": { "attributes": { "memberTier": "gold" } },
+      "expect": { "discount": 1695, "items": { "jacket": 1200, "shipping": 495 }, "applied": ["01-member-prices", "02-free-shipping"] }
+    },
+    {
+      "id": "D06",
+      "title": "Silver member in a store: 5% on the T-shirt, nothing on sneakers already on sale",
+      "session": {
+        "profileId": "demo-silver-01",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing" } },
+          { "ref": "sneakers", "sku": "SNK-RUN-42", "quantity": 1, "unitPrice": 8000, "attributes": { "category": "shoes", "onSale": true } }
+        ]
+      },
+      "profile": { "attributes": { "memberTier": "silver" } },
+      "expect": { "discount": 125, "items": { "tshirt": 125, "sneakers": 0 }, "applied": ["01-member-prices"] }
+    },
+    {
+      "id": "D07",
+      "title": "Guest buys boots on the web: shoe sale 20% and free shipping",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "boots", "sku": "BOOT-CHELSEA-41", "quantity": 1, "unitPrice": 14000, "attributes": { "category": "shoes", "brand": "Fellside" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 3295, "items": { "boots": 2800, "shipping": 495 }, "applied": ["02-free-shipping", "03-shoe-sale"] }
+    },
+    {
+      "id": "D08",
+      "title": "Gold member buys boots in a store: 10%, then 20% of what is left",
+      "session": {
+        "profileId": "demo-gold-01",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "items": [
+          { "ref": "boots", "sku": "BOOT-CHELSEA-41", "quantity": 1, "unitPrice": 14000, "attributes": { "category": "shoes", "brand": "Fellside" } }
+        ]
+      },
+      "profile": { "attributes": { "memberTier": "gold" } },
+      "expect": { "discount": 3920, "items": { "boots": 3920 }, "applied": ["01-member-prices", "03-shoe-sale"] }
+    },
+    {
+      "id": "D09",
+      "title": "Two scarves and a cap: 3 accessories 15%, and EUR 50 in products gives free shipping",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "scarf", "sku": "SCF-WOOL", "quantity": 2, "unitPrice": 1500, "attributes": { "category": "accessories" } },
+          { "ref": "cap", "sku": "CAP-LOGO", "quantity": 1, "unitPrice": 2000, "attributes": { "category": "accessories" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 1245, "items": { "scarf": 450, "cap": 300, "shipping": 495 }, "applied": ["02-free-shipping", "04-accessories-bundle"] }
+    },
+    {
+      "id": "D10",
+      "title": "Only two accessories in a store: no bundle discount",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "items": [
+          { "ref": "scarf", "sku": "SCF-WOOL", "quantity": 1, "unitPrice": 1500, "attributes": { "category": "accessories" } },
+          { "ref": "cap", "sku": "CAP-LOGO", "quantity": 1, "unitPrice": 2000, "attributes": { "category": "accessories" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [] }
+    },
+    {
+      "id": "D11",
+      "title": "Big order over EUR 250: shipping free, shoe sale, then 10% off the products",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing", "brand": "Harbour" } },
+          { "ref": "boots", "sku": "BOOT-CHELSEA-41", "quantity": 1, "unitPrice": 14000, "attributes": { "category": "shoes", "brand": "Fellside" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 5615, "items": { "jacket": 1200, "boots": 3920, "shipping": 495 }, "applied": ["02-free-shipping", "03-shoe-sale", "05-big-order"] }
+    },
+    {
+      "id": "D12",
+      "title": "Big order with a welcome code: the big-order discount is exclusive, the code is refused",
+      "session": {
+        "profileId": "demo-cust-3003",
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "couponCodes": ["WELCOME10"],
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing", "brand": "Harbour" } },
+          { "ref": "boots", "sku": "BOOT-CHELSEA-41", "quantity": 1, "unitPrice": 14000, "attributes": { "category": "shoes", "brand": "Fellside" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 5615, "applied": ["02-free-shipping", "03-shoe-sale", "05-big-order"], "coupons": { "WELCOME10": "rejected:notCombinable" } }
+    },
+    {
+      "id": "D13",
+      "title": "New customer with WELCOME10: 10% off the products, shipping free",
+      "session": {
+        "profileId": "demo-cust-3003",
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "couponCodes": ["WELCOME10"],
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing" } },
+          { "ref": "vase", "sku": "VASE-GLASS", "quantity": 1, "unitPrice": 4500, "attributes": { "category": "home" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 1195, "items": { "tshirt": 250, "vase": 450, "shipping": 495 }, "applied": ["02-free-shipping", "06-welcome-code"], "coupons": { "WELCOME10": "accepted" } }
+    },
+    {
+      "id": "D14",
+      "title": "Guest with WELCOME10: a once-per-customer code needs a customer id",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "couponCodes": ["WELCOME10"],
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [], "coupons": { "WELCOME10": "rejected:profileRequired" } }
+    },
+    {
+      "id": "D15",
+      "title": "Returning customer (2 orders) with WELCOME10: conditions not met",
+      "session": {
+        "profileId": "demo-cust-2002",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["WELCOME10"],
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing" } }
+        ]
+      },
+      "profile": { "stats": { "confirmedSessions": 2 } },
+      "expect": { "discount": 0, "applied": [], "coupons": { "WELCOME10": "rejected:conditionsNotMet" } }
+    },
+    {
+      "id": "D16",
+      "title": "Newsletter code NEWS5 on EUR 45 of products: EUR 5 off",
+      "session": {
+        "profileId": "demo-cust-1001",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["NEWS5"],
+        "items": [
+          { "ref": "vase", "sku": "VASE-GLASS", "quantity": 1, "unitPrice": 4500, "attributes": { "category": "home" } }
+        ]
+      },
+      "expect": { "discount": 500, "items": { "vase": 500 }, "applied": ["07-newsletter-code"], "coupons": { "NEWS5": "accepted" } }
+    },
+    {
+      "id": "D17",
+      "title": "NEWS5 under EUR 40: conditions not met",
+      "session": {
+        "profileId": "demo-cust-1001",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["NEWS5"],
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [], "coupons": { "NEWS5": "rejected:conditionsNotMet" } }
+    },
+    {
+      "id": "D18",
+      "title": "Personal win-back code, typed in lower case: EUR 10 off",
+      "session": {
+        "profileId": "demo-cust-1001",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["comeback-4f7k2q"],
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing", "brand": "Harbour" } }
+        ]
+      },
+      "expect": { "discount": 1000, "items": { "jacket": 1000 }, "applied": ["08-win-back-code"], "coupons": { "comeback-4f7k2q": "accepted" } }
+    },
+    {
+      "id": "D19",
+      "title": "Someone else's win-back code: wrong recipient",
+      "session": {
+        "profileId": "demo-cust-3003",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["COMEBACK-4F7K2Q"],
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [], "coupons": { "COMEBACK-4F7K2Q": "rejected:wrongRecipient" } }
+    },
+    {
+      "id": "D20",
+      "title": "Second win-back code for a customer who already used one: once per customer",
+      "session": {
+        "profileId": "demo-cust-1005",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["COMEBACK-9M3T8X"],
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing" } }
+        ]
+      },
+      "profile": { "stats": { "confirmedSessions": 1 } },
+      "used": [{ "campaign": "08-win-back-code", "metric": "redemptionsPerProfile", "used": 1 }],
+      "expect": { "discount": 0, "applied": [], "coupons": { "COMEBACK-9M3T8X": "rejected:profileLimitReached" } }
+    },
+    {
+      "id": "D21",
+      "title": "Expired win-back code",
+      "session": {
+        "profileId": "demo-cust-1001",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["COMEBACK-EXPIRD"],
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [], "coupons": { "COMEBACK-EXPIRD": "rejected:expired" } }
+    },
+    {
+      "id": "D22",
+      "title": "Unknown code",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "couponCodes": ["NOPE1234"],
+        "items": [
+          { "ref": "tshirt", "sku": "TSH-BASIC-M", "quantity": 1, "unitPrice": 2500, "attributes": { "category": "clothing" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [], "coupons": { "NOPE1234": "rejected:notFound" } }
+    },
+    {
+      "id": "D23",
+      "title": "EUR 120 of home products: the shop is asked to add a free tote bag, and free shipping",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "lamp", "sku": "LAMP-DESK", "quantity": 1, "unitPrice": 7500, "attributes": { "category": "home" } },
+          { "ref": "vase", "sku": "VASE-GLASS", "quantity": 1, "unitPrice": 4500, "attributes": { "category": "home" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 495, "items": { "shipping": 495 }, "applied": ["02-free-shipping", "09-gift-with-purchase"], "addItems": { "GIFT-TOTE": 1 }, "messages": ["A free tote bag is added to your order."] }
+    },
+    {
+      "id": "D24",
+      "title": "EUR 75 of home products in a store: no tote bag, no message",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "items": [
+          { "ref": "lamp", "sku": "LAMP-DESK", "quantity": 1, "unitPrice": 7500, "attributes": { "category": "home" } }
+        ]
+      },
+      "expect": { "discount": 0, "applied": [], "addItems": {}, "messages": [] }
+    },
+    {
+      "id": "D25",
+      "title": "New customer with two codes: WELCOME10, then NEWS5 on top",
+      "session": {
+        "profileId": "demo-cust-3003",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["WELCOME10", "NEWS5"],
+        "items": [
+          { "ref": "jacket", "sku": "JKT-WOOL-M", "quantity": 1, "unitPrice": 12000, "attributes": { "category": "clothing", "brand": "Harbour" } }
+        ]
+      },
+      "expect": { "discount": 1700, "items": { "jacket": 1700 }, "applied": ["06-welcome-code", "07-newsletter-code"], "coupons": { "WELCOME10": "accepted", "NEWS5": "accepted" } }
+    },
+    {
+      "id": "D26",
+      "title": "EUR 10 code on a EUR 15 scarf: the application's 50% cap leaves EUR 7.50",
+      "session": {
+        "profileId": "demo-cust-1001",
+        "currency": "EUR",
+        "attributes": { "channel": "store" },
+        "couponCodes": ["COMEBACK-4F7K2Q"],
+        "items": [
+          { "ref": "scarf", "sku": "SCF-WOOL", "quantity": 1, "unitPrice": 1500, "attributes": { "category": "accessories" } }
+        ]
+      },
+      "expect": { "discount": 750, "items": { "scarf": 750 }, "applied": ["08-win-back-code"], "coupons": { "COMEBACK-4F7K2Q": "accepted" } }
+    },
+    {
+      "id": "D27",
+      "title": "D23 after the shop added the tote bag: the bag is free, nothing more to add",
+      "session": {
+        "currency": "EUR",
+        "attributes": { "channel": "web" },
+        "items": [
+          { "ref": "lamp", "sku": "LAMP-DESK", "quantity": 1, "unitPrice": 7500, "attributes": { "category": "home" } },
+          { "ref": "vase", "sku": "VASE-GLASS", "quantity": 1, "unitPrice": 4500, "attributes": { "category": "home" } },
+          { "ref": "tote", "sku": "GIFT-TOTE", "quantity": 1, "unitPrice": 1500, "attributes": { "category": "home" } },
+          { "ref": "shipping", "sku": "SHIP-STD", "quantity": 1, "unitPrice": 495, "attributes": { "category": "shipping" } }
+        ]
+      },
+      "expect": { "discount": 1995, "items": { "shipping": 495, "tote": 1500 }, "applied": ["02-free-shipping", "09-gift-with-purchase"], "addItems": {}, "messages": ["A free tote bag is added to your order."] }
+    }
+  ]
+}

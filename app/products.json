@@ -1,0 +1,14 @@
+{
+  "shipping": { "sku": "SHIP-STD", "name": "Shipping", "price": 495, "category": "shipping" },
+  "products": [
+    { "sku": "TSH-BASIC-M", "name": "Basic T-shirt, M", "price": 2500, "category": "clothing", "brand": "Harbour" },
+    { "sku": "JKT-WOOL-M", "name": "Wool jacket, M", "price": 12000, "category": "clothing", "brand": "Harbour" },
+    { "sku": "BOOT-CHELSEA-41", "name": "Chelsea boots, 41", "price": 14000, "category": "shoes", "brand": "Fellside" },
+    { "sku": "SNK-RUN-42", "name": "Running sneakers, 42", "price": 8000, "category": "shoes", "onSale": true },
+    { "sku": "CAP-LOGO", "name": "Logo cap", "price": 2000, "category": "accessories" },
+    { "sku": "SCF-WOOL", "name": "Wool scarf", "price": 1500, "category": "accessories" },
+    { "sku": "LAMP-DESK", "name": "Desk lamp", "price": 7500, "category": "home" },
+    { "sku": "VASE-GLASS", "name": "Glass vase", "price": 4500, "category": "home" },
+    { "sku": "GIFT-TOTE", "name": "Tote bag", "price": 1500, "category": "home", "hidden": true }
+  ]
+}

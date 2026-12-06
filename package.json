@@ -1,0 +1,23 @@
+{
+  "name": "aliya-quickstart-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small web shop with Aliya Promotions & Loyalty built in, in TypeScript on Node.js: start from it, or copy its integration/ folder.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app/server.ts",
+    "test": "node --test \"tests/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@innovatesoftware/promotions-client": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "~5.9.3"
+  }
+}
